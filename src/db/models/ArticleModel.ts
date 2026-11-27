@@ -50,6 +50,11 @@ const ArticleSchema = new SchemaAny(
   { timestamps: true }
 );
 
+// GET /articles sorts every article by updatedAt. Without this index MongoDB
+// sorts in memory and, once the sort is large, spills to disk, which fails when
+// the server has little free disk. The index lets the sort read in order instead.
+ArticleSchema.index({ updatedAt: -1 });
+
 export const ArticleModel =
   ((mongoose.models as any).Article as any) ||
   (mongoose.model('Article', ArticleSchema) as any);

@@ -1,14 +1,14 @@
 import { test, expect } from '@playwright/test';
 import { buildOldArticleFilter, getArticleRetentionHours, getCleanupAuthKey } from '../../src/services/articleCleanup';
 
-test('retention defaults to 3 days and reads ARTICLE_RETENTION_HOURS', () => {
-  expect(getArticleRetentionHours({})).toBe(72);
+test('retention defaults to 2 days and reads ARTICLE_RETENTION_HOURS', () => {
+  expect(getArticleRetentionHours({})).toBe(48);
   expect(getArticleRetentionHours({ ARTICLE_RETENTION_HOURS: '168' })).toBe(168);
 });
 
 test('an invalid retention falls back to the default instead of deleting everything', () => {
   for (const value of ['0', '-5', 'abc', '']) {
-    expect(getArticleRetentionHours({ ARTICLE_RETENTION_HOURS: value })).toBe(72);
+    expect(getArticleRetentionHours({ ARTICLE_RETENTION_HOURS: value })).toBe(48);
   }
 });
 

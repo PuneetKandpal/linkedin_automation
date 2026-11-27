@@ -4,7 +4,7 @@ import { AccountIssueModel } from '../db/models/AccountIssueModel';
 import { Logger } from '../engine/logger';
 
 const CLEANUP_INTERVAL_HOURS = 12;
-const DEFAULT_ARTICLE_RETENTION_HOURS = 3 * 24;
+const DEFAULT_ARTICLE_RETENTION_HOURS = 2 * 24;
 const ISSUE_AGE_HOURS = 24;
 
 // Only finished articles are ever removed. Drafts, ready and scheduled articles are kept
@@ -20,7 +20,7 @@ export function getCleanupAuthKey(): string | undefined {
   return key ? key : undefined;
 }
 
-/** Hours a finished article is kept after its last activity, from ARTICLE_RETENTION_HOURS (default 3 days). */
+/** Hours a finished article is kept after its last activity, from ARTICLE_RETENTION_HOURS (default 2 days). */
 export function getArticleRetentionHours(env: NodeJS.ProcessEnv = process.env): number {
   const hours = Number(env.ARTICLE_RETENTION_HOURS);
   return Number.isFinite(hours) && hours > 0 ? hours : DEFAULT_ARTICLE_RETENTION_HOURS;
